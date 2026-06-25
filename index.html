@@ -3,50 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="The Ascent — a cinematic, scroll-driven journey from the valley to the stars. Built with GSAP & Lenis." />
-  <title>The Ascent — A Scroll Story</title>
+  <meta name="description" content="LUMORA — a magical, scroll-driven journey following a spark of light through enchanted realms. Built with GSAP, Lenis & canvas." />
+  <meta name="theme-color" content="#06060f" />
+  <title>LUMORA — Follow the Light</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Grain overlay -->
+  <!-- atmospheric fx -->
   <div class="grain" aria-hidden="true"></div>
+  <canvas id="motes" class="fx-motes" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__glow"></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-  <!-- Custom cursor -->
-  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
-
-  <!-- Preloader -->
+  <!-- preloader -->
   <div class="loader" id="loader">
-    <div class="loader__inner">
-      <div class="loader__word"><span>The</span> <em>Ascent</em></div>
-      <div class="loader__bar"><span id="loaderBar"></span></div>
-      <div class="loader__count"><span id="loaderCount">0</span><i>%</i></div>
-    </div>
+    <div class="loader__orb"><span></span></div>
+    <div class="loader__word">LUMORA</div>
+    <div class="loader__count"><span id="loaderCount">0</span></div>
   </div>
 
-  <!-- Top nav -->
+  <!-- nav -->
   <header class="nav">
-    <a class="nav__brand" href="#top" data-cursor="hover">
-      <span class="nav__mark">△</span> ASCENT
-    </a>
+    <a class="nav__brand" href="#top" data-cursor="hover"><span class="nav__spark"></span> LUMORA</a>
     <nav class="nav__links">
-      <a href="#departure" data-cursor="hover">Departure</a>
-      <a href="#waypoints" data-cursor="hover">Waypoints</a>
-      <a href="#summit" data-cursor="hover">Summit</a>
+      <a href="#wood" data-cursor="hover">Wood</a>
+      <a href="#lake" data-cursor="hover">Lake</a>
+      <a href="#aurora" data-cursor="hover">Aurora</a>
+      <a href="#cosmos" data-cursor="hover">Cosmos</a>
     </nav>
-    <div class="nav__progress"><span id="navProgress"></span></div>
   </header>
 
-  <!-- Chapter rail -->
+  <!-- chapter rail -->
   <aside class="rail" aria-hidden="true">
     <ul>
-      <li data-chapter="0" class="is-active"><span></span><b>01 Valley</b></li>
-      <li data-chapter="1"><span></span><b>02 Forest</b></li>
-      <li data-chapter="2"><span></span><b>03 Waypoints</b></li>
-      <li data-chapter="3"><span></span><b>04 Clouds</b></li>
-      <li data-chapter="4"><span></span><b>05 Summit</b></li>
+      <li data-chapter="0" class="is-active"><span></span><b>Spark</b></li>
+      <li data-chapter="1"><span></span><b>Wood</b></li>
+      <li data-chapter="2"><span></span><b>Lake</b></li>
+      <li data-chapter="3"><span></span><b>Realms</b></li>
+      <li data-chapter="4"><span></span><b>Aurora</b></li>
+      <li data-chapter="5"><span></span><b>Cosmos</b></li>
     </ul>
   </aside>
 
@@ -54,171 +52,117 @@
 
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="hero" data-chapter="0">
-      <div class="hero__scene">
-        <div class="layer layer--sky"></div>
-        <div class="layer layer--glow"></div>
-        <div class="layer layer--stars" id="heroStars"></div>
-        <div class="layer layer--far"   data-depth="0.12" style="background-image:url('assets/mountains-far.svg')"></div>
-        <div class="layer layer--mid"   data-depth="0.26" style="background-image:url('assets/mountains-mid.svg')"></div>
-        <div class="layer layer--near"  data-depth="0.45" style="background-image:url('assets/mountains-near.svg')"></div>
-        <img class="layer layer--traveler" data-depth="0.6" src="assets/traveler.svg" alt="" />
-        <div class="layer layer--fore"  data-depth="0.8" style="background-image:url('assets/foreground.svg')"></div>
-      </div>
+      <div class="hero__bg" data-parallax-img style="background-image:url('assets/hero.jpg')"></div>
+      <div class="hero__veil"></div>
+      <div class="hero__rays" aria-hidden="true"></div>
+      <div class="hero__wisp" id="heroWisp" aria-hidden="true"></div>
 
       <div class="hero__type">
-        <p class="hero__kicker"><span>A scroll-driven story</span></p>
-        <h1 class="hero__title">
-          <span class="line"><span>The</span></span>
-          <span class="line"><em>Ascent</em></span>
-        </h1>
-        <p class="hero__sub">From the quiet of the valley floor to the silence between the stars — a journey told one scroll at a time.</p>
+        <p class="hero__kicker"><span>A journey told in light</span></p>
+        <h1 class="hero__title" data-text="LUMORA">LUMORA</h1>
+        <p class="hero__sub">Follow a single spark as it drifts through enchanted woods, mirrored lakes, dancing skies, and the deep hush of the cosmos.</p>
       </div>
 
-      <div class="scrollcue" data-cursor="hide">
-        <span>Scroll to begin</span>
-        <i></i>
-      </div>
+      <div class="scrollcue" data-cursor="hide"><span>Begin</span><i></i></div>
     </section>
 
-    <!-- ===================== CHAPTER 01 ===================== -->
-    <section class="chapter chapter--valley" id="departure" data-chapter="0">
-      <div class="chapter__photo" data-parallax-img style="background-image:url('assets/hero.jpg')"></div>
-      <div class="chapter__index">01</div>
-      <div class="chapter__body">
-        <h2 class="reveal-lines">Every summit begins as a thought in the valley.</h2>
-        <p class="reveal-fade">Before the first step, there is only the weight of the air and the pull of something higher. The path is not yet a path — only a direction. We pack light, we breathe deep, and we move toward the line where earth surrenders to sky.</p>
-      </div>
-      <div class="chapter__meta reveal-fade">
-        <div><b>Elevation</b><span>340 m</span></div>
-        <div><b>Bearing</b><span>North · Up</span></div>
-        <div><b>Light</b><span>First dawn</span></div>
-      </div>
+    <!-- ===================== INTRO ===================== -->
+    <section class="chapter chapter--intro" id="spark" data-chapter="0">
+      <p class="eyebrow reveal-fade">— I · The Spark</p>
+      <h2 class="reveal-lines">In the dark before everything, there was a single, curious light.</h2>
+      <p class="lead reveal-fade">It did not know its name. It only knew that it wanted to <em>go</em> — past the edges of the known, into the places where wonder still keeps its lamps lit. So it drifted. And the world, one realm at a time, leaned in to listen.</p>
     </section>
 
-    <!-- ===================== PINNED JOURNEY SCENE ===================== -->
-    <section class="journey" id="journey" data-chapter="1">
-      <div class="journey__pin">
-        <div class="journey__sky"></div>
-        <div class="journey__sun" id="journeySun"></div>
-        <div class="jlayer jlayer--far"  data-speed="60"  style="background-image:url('assets/mountains-far.svg')"></div>
-        <div class="jlayer jlayer--mid"  data-speed="140" style="background-image:url('assets/mountains-mid.svg')"></div>
-        <div class="jlayer jlayer--near" data-speed="260" style="background-image:url('assets/mountains-near.svg')"></div>
-        <div class="jlayer jlayer--fore" data-speed="420" style="background-image:url('assets/foreground.svg')"></div>
-        <div class="journey__captions">
-          <p class="jcap" data-step="0">The forest closes in. The trail steepens.</p>
-          <p class="jcap" data-step="1">Roots give way to rock. The world grows quiet.</p>
-          <p class="jcap" data-step="2">The treeline falls away beneath your boots.</p>
+    <!-- ===================== PINNED WOOD ===================== -->
+    <section class="wood" id="wood" data-chapter="1">
+      <div class="wood__pin">
+        <div class="wlayer wlayer--bg" data-speed="40" style="background-image:url('assets/wood.jpg')"></div>
+        <div class="wood__veil"></div>
+        <div class="wood__captions">
+          <p class="wcap" data-step="0">It slipped between the breathing trees,</p>
+          <p class="wcap" data-step="1">where the fog held its shape like memory,</p>
+          <p class="wcap" data-step="2">and every leaf glowed faintly, awake.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CHAPTER 02 ===================== -->
-    <section class="chapter chapter--forest" data-chapter="1">
-      <div class="chapter__photo" data-parallax-img style="background-image:url('assets/forest.jpg')"></div>
-      <div class="chapter__index">02</div>
-      <div class="chapter__body">
-        <h2 class="reveal-lines">The forest does not care that you are tired.</h2>
-        <p class="reveal-fade">It offers shade and asks for patience. Each switchback is a small argument with gravity — and gravity is endlessly persuasive. Yet there is rhythm here: the crunch of the path, the hush of the pines, the slow accounting of altitude earned, not given.</p>
-      </div>
-    </section>
-
-    <!-- ===================== WAYPOINTS (HORIZONTAL) ===================== -->
-    <section class="waypoints" id="waypoints" data-chapter="2">
-      <div class="waypoints__head">
-        <p class="eyebrow reveal-fade">— Waypoints</p>
-        <h2 class="reveal-lines">Markers along the way</h2>
-      </div>
-      <div class="track" id="track">
-        <div class="track__inner" id="trackInner">
-          <article class="wp">
-            <div class="wp__photo" style="background-image:url('assets/wp-trail.jpg')"></div>
-            <span class="wp__n">I</span>
-            <h3>The Trailhead</h3>
-            <p>Where intention becomes motion. The map folds away; the legs remember.</p>
-          </article>
-          <article class="wp">
-            <div class="wp__photo" style="background-image:url('assets/wp-river.jpg')"></div>
-            <span class="wp__n">II</span>
-            <h3>The River Crossing</h3>
-            <p>Cold, clear, indifferent. You step through and come out lighter.</p>
-          </article>
-          <article class="wp">
-            <div class="wp__photo" style="background-image:url('assets/wp-ridge.jpg')"></div>
-            <span class="wp__n">III</span>
-            <h3>The Ridge Line</h3>
-            <p>For the first time, you see where you've been — and how far it is.</p>
-          </article>
-          <article class="wp">
-            <div class="wp__photo" style="background-image:url('assets/wp-peak.jpg')"></div>
-            <span class="wp__n">IV</span>
-            <h3>The False Summit</h3>
-            <p>The mountain's oldest trick. Beyond it, the real climb begins.</p>
-          </article>
-          <article class="wp">
-            <div class="wp__photo" style="background-image:url('assets/wp-camp.jpg')"></div>
-            <span class="wp__n">V</span>
-            <h3>The Last Camp</h3>
-            <p>Thin air, thick silence. Tomorrow, the sky.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ABOVE THE CLOUDS ===================== -->
-    <section class="clouds" id="clouds" data-chapter="3">
-      <div class="clouds__pin">
-        <div class="clouds__photo" data-parallax-img style="background-image:url('assets/clouds-photo.jpg')"></div>
-        <div class="clayer clayer--back" style="background-image:url('assets/clouds.svg')"></div>
-        <div class="clayer clayer--front" style="background-image:url('assets/clouds.svg')"></div>
-        <blockquote class="clouds__quote">
-          <span class="reveal-word">Above</span>
-          <span class="reveal-word">the</span>
-          <span class="reveal-word">clouds,</span>
-          <span class="reveal-word">the</span>
-          <span class="reveal-word">noise</span>
-          <span class="reveal-word">of</span>
-          <span class="reveal-word">the</span>
-          <span class="reveal-word">world</span>
-          <span class="reveal-word">finally</span>
-          <span class="reveal-word">lets</span>
-          <span class="reveal-word">go.</span>
+    <!-- ===================== MIRROR LAKE ===================== -->
+    <section class="lake" id="lake" data-chapter="2">
+      <div class="lake__pin">
+        <div class="lake__bg" data-parallax-img style="background-image:url('assets/lake.jpg')"></div>
+        <div class="lake__veil"></div>
+        <blockquote class="lake__quote">
+          <span class="reveal-word">On</span> <span class="reveal-word">still</span> <span class="reveal-word">water,</span>
+          <span class="reveal-word">the</span> <span class="reveal-word">light</span> <span class="reveal-word">met</span>
+          <span class="reveal-word">itself</span> <span class="reveal-word">—</span> <span class="reveal-word">and</span>
+          <span class="reveal-word">understood</span> <span class="reveal-word">it</span> <span class="reveal-word">was</span>
+          <span class="reveal-word">never</span> <span class="reveal-word">alone.</span>
         </blockquote>
       </div>
     </section>
 
-    <!-- ===================== SUMMIT / COSMOS ===================== -->
-    <section class="summit" id="summit" data-chapter="4">
-      <div class="summit__photo" style="background-image:url('assets/summit.jpg')"></div>
-      <div class="summit__stars" id="summitStars"></div>
-      <div class="summit__aurora"></div>
-      <div class="summit__content">
-        <p class="eyebrow reveal-fade">— The Summit</p>
-        <h2 class="summit__title reveal-lines">There is nothing left to climb,<br/>and everything left to see.</h2>
-        <p class="summit__text reveal-fade">You stand where the mountain ends and the cosmos begins. Behind you: every step, every doubt, every breath that nearly turned back. Ahead: only light, scattered across the dark like the trail markers of some far greater ascent.</p>
-        <div class="summit__stat reveal-fade">
-          <div><b id="elevCount">0</b><span>meters climbed</span></div>
-          <div><b>∞</b><span>still to go</span></div>
+    <!-- ===================== REALMS (HORIZONTAL) ===================== -->
+    <section class="realms" id="realms" data-chapter="3">
+      <div class="realms__head">
+        <p class="eyebrow reveal-fade">— III · The Realms Between</p>
+        <h2 class="reveal-lines">Worlds it wandered through</h2>
+      </div>
+      <div class="track">
+        <div class="track__inner" id="trackInner">
+          <article class="realm">
+            <div class="realm__photo" style="background-image:url('assets/realm-water.jpg')"></div>
+            <div class="realm__body"><span class="realm__n">i</span><h3>The Falling Veil</h3><p>Water that never stops becoming. The light learned to let go here.</p></div>
+          </article>
+          <article class="realm">
+            <div class="realm__photo" style="background-image:url('assets/realm-lake.jpg')"></div>
+            <div class="realm__body"><span class="realm__n">ii</span><h3>The Quiet Mirror</h3><p>Mountains folded into glass. Stillness so deep it hummed.</p></div>
+          </article>
+          <article class="realm">
+            <div class="realm__photo" style="background-image:url('assets/realm-peak.jpg')"></div>
+            <div class="realm__body"><span class="realm__n">iii</span><h3>The High Hush</h3><p>Where the air thins and the sky comes close enough to touch.</p></div>
+          </article>
+          <article class="realm">
+            <div class="realm__photo" style="background-image:url('assets/realm-cosmos.jpg')"></div>
+            <div class="realm__body"><span class="realm__n">iv</span><h3>The First Night</h3><p>A silhouette beneath a thousand older lights. The spark felt small, and glad.</p></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== CLOSING CTA ===================== -->
-    <section class="cta" data-chapter="4">
-      <h2 class="cta__title reveal-lines">Begin your own ascent.</h2>
-      <a href="#top" class="cta__btn" data-cursor="hover"><span>Return to the valley</span><i>↑</i></a>
+    <!-- ===================== AURORA (CANVAS) ===================== -->
+    <section class="aurora" id="aurora" data-chapter="4">
+      <div class="aurora__pin">
+        <canvas id="auroraCanvas" class="aurora__canvas" aria-hidden="true"></canvas>
+        <div class="aurora__content">
+          <p class="eyebrow reveal-fade">— IV · The Dancing Sky</p>
+          <h2 class="aurora__line reveal-lines">Then the heavens themselves began to move,<br/>as if the dark had learned to dream in colour.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COSMOS ===================== -->
+    <section class="cosmos" id="cosmos" data-chapter="5">
+      <div class="cosmos__bg" data-parallax-img style="background-image:url('assets/nebula.jpg')"></div>
+      <div class="cosmos__veil"></div>
+      <canvas id="starCanvas" class="cosmos__stars" aria-hidden="true"></canvas>
+      <div class="cosmos__content">
+        <p class="eyebrow reveal-fade">— V · Home Among the Lights</p>
+        <h2 class="cosmos__title reveal-lines">And the little spark, at last,<br/>took its place among the stars.</h2>
+        <p class="cosmos__text reveal-fade">Not an ending — a belonging. Every light you have ever followed is still up there, still drifting, still curious. Look up. One of them is yours.</p>
+        <a href="#top" class="btn" data-cursor="hover"><span>Follow it again</span><i>↑</i></a>
+      </div>
     </section>
 
   </main>
 
   <footer class="footer">
     <div class="footer__row">
-      <span class="footer__mark">△ ASCENT</span>
-      <span>A scroll story · crafted with GSAP &amp; Lenis · photos via Unsplash</span>
+      <span class="footer__mark"><span class="nav__spark"></span> LUMORA</span>
+      <span>A scroll story · GSAP · Lenis · canvas · photos via Unsplash</span>
       <span>© <span id="year"></span></span>
     </div>
   </footer>
 
-  <!-- Vendored libraries -->
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>

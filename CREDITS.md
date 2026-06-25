@@ -1,20 +1,19 @@
-# Image Credits
+# Image Credits — LUMORA
 
-All photographs are sourced from [Unsplash](https://unsplash.com) and used under the
-[Unsplash License](https://unsplash.com/license) (free to use, no permission needed;
-attribution appreciated). Images were downscaled and recompressed for web performance.
+All photographs are from [Unsplash](https://unsplash.com), used under the
+[Unsplash License](https://unsplash.com/license) (free to use; attribution appreciated).
+Each image was downscaled and recompressed for web performance.
 
 | File | Role | Source |
 |------|------|--------|
-| `assets/hero.jpg` | Valley chapter backdrop | https://unsplash.com/photos/7d-mRbJJukA |
-| `assets/forest.jpg` | Forest chapter backdrop | https://unsplash.com/photos/dEhppdBfAM0 |
-| `assets/wp-trail.jpg` | Waypoint I — The Trailhead | https://unsplash.com/photos/rHUgaPGrRpg |
-| `assets/wp-river.jpg` | Waypoint II — The River Crossing | https://unsplash.com/photos/NViuUHUTmMI |
-| `assets/wp-ridge.jpg` | Waypoint III — The Ridge Line | https://unsplash.com/photos/sjfDkoUPiZs |
-| `assets/wp-peak.jpg` | Waypoint IV — The False Summit | https://unsplash.com/photos/ubuHaNltfKU |
-| `assets/wp-camp.jpg` | Waypoint V — The Last Camp | https://unsplash.com/photos/udFeN_-Batc |
-| `assets/clouds-photo.jpg` | Above the Clouds backplate | https://unsplash.com/photos/tYOEp8_1Ocs |
-| `assets/summit.jpg` | Summit / cosmos backplate | https://unsplash.com/photos/udFeN_-Batc |
+| `assets/hero.jpg` | Hero — enchanted forest | https://unsplash.com/photos/dEhppdBfAM0 |
+| `assets/wood.jpg` | The Waking Wood (pinned) | https://unsplash.com/photos/MYNzpciNMtE |
+| `assets/lake.jpg` | The Mirror Lake (pinned) | https://unsplash.com/photos/jpvytpATuDE |
+| `assets/nebula.jpg` | Cosmos finale | https://unsplash.com/photos/lmrslsreZ2E |
+| `assets/realm-water.jpg` | Realm i — The Falling Veil | https://unsplash.com/photos/brPsuLtRD0c |
+| `assets/realm-lake.jpg` | Realm ii — The Quiet Mirror | https://unsplash.com/photos/noWatrdvKfo |
+| `assets/realm-peak.jpg` | Realm iii — The High Hush | https://unsplash.com/photos/COIRIAdwalU |
+| `assets/realm-cosmos.jpg` | Realm iv — The First Night | https://unsplash.com/photos/udFeN_-Batc |
 
-The SVG artwork (`mountains-*.svg`, `clouds.svg`, `foreground.svg`, `traveler.svg`)
-is original, handcrafted for this project.
+The aurora ribbons, floating stardust motes, and cosmos starfield are rendered
+procedurally with HTML canvas — no images required.

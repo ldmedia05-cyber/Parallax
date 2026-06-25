@@ -1,9 +1,0 @@
-<svg viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6a6aa8"/>
-      <stop offset="1" stop-color="#4a4a82"/>
-    </linearGradient>
-  </defs>
-  <path fill="url(#far)" d="M0,600 L0,330 L120,300 L260,360 L380,250 L520,320 L660,210 L820,300 L980,180 L1140,290 L1300,200 L1460,300 L1600,230 L1760,310 L1860,260 L1920,300 L1920,600 Z"/>
-</svg>
