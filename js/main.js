@@ -222,6 +222,20 @@
     });
   });
 
+  // photographic backdrops — slow scroll parallax
+  gsap.utils.toArray("[data-parallax-img]").forEach((el) => {
+    const section = el.closest("section");
+    gsap.fromTo(
+      el,
+      { yPercent: -9 },
+      {
+        yPercent: 9,
+        ease: "none",
+        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+      }
+    );
+  });
+
   /* ----------------------------------------------------------
      8. Pinned journey — multi-speed parallax + captions
   ---------------------------------------------------------- */
