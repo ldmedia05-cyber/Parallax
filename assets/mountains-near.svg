@@ -1,0 +1,9 @@
+<svg viewBox="0 0 1920 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2750"/>
+      <stop offset="1" stop-color="#15132e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#near)" d="M0,700 L0,470 L200,520 L380,400 L560,540 L760,420 L960,560 L1180,430 L1380,560 L1580,440 L1780,540 L1920,470 L1920,700 Z"/>
+</svg>
